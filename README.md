@@ -1,284 +1,138 @@
-🖥 Enterprise Windows Domain Lab
+# 🖥 Enterprise Windows Domain Lab
 
-📌 Overview
-
-
+## 📌 Overview
 
 This project simulates a small enterprise Windows domain environment using Windows Server 2022 and Windows 10.
 
-
-
 The lab demonstrates:
 
+- Active Directory Domain Services (AD DS)
+- DNS & DHCP configuration
+- Organizational Unit (OU) design
+- User & Group management
+- Group Policy Object (GPO) deployment
+- File Server configuration
+- Share vs NTFS permission model
+- Basic troubleshooting scenarios
 
+---
 
-Active Directory Domain Services (AD DS)
+## 🏗 Lab Architecture
 
+### Environment
 
+- 1 × Windows Server 2022 (DC01)
+- 1 × Windows 10 Client
+- Domain: `corp.local`
+- Network: `192.168.10.0/24`
 
-DNS \& DHCP configuration
+### Server Roles
 
+- AD DS
+- DNS
+- DHCP
+- File Server (Dept Share)
 
+---
 
-Organizational Unit (OU) design
+## 📊 Network Diagram
 
+![Network Diagram](Screenshots/network-diagram.png)
 
+---
 
-User \& Group management
+## 🔐 Active Directory Design
 
+### OU Structure
 
-
-Group Policy Object (GPO) deployment
-
-
-
-File Server configuration
-
-
-
-Share vs NTFS permission model
-
-
-
-Basic troubleshooting scenarios
-
-
-
-🏗 Lab Architecture
-
-
-
-Environment
-
-
-
-1 × Windows Server 2022 (DC01)
-
-
-
-1 × Windows 10 Client
-
-
-
-Domain: corp.local
-
-
-
-Network: 192.168.10.0/24
-
-
-
-Server Roles
-
-
-
-AD DS
-
-
-
-DNS
-
-
-
-DHCP
-
-
-
-File Server (Dept Share)
-
-
-
-Network Diagram available in /Screenshots/network-diagram.png
-
-
-
-🔐 Active Directory Design
-
-OU Structure
-
+```
 Corp
+ ├── Users
+ ├── Groups
+ ├── Servers
+ ├── Workstations
+ ├── HR
+ ├── Finance
+ └── IT
+```
 
-&nbsp;├── Users
+### Security Groups
 
-&nbsp;├── Groups
+- GG_HR
+- GG_Finance
+- GG_IT
 
-&nbsp;├── Servers
+---
 
-&nbsp;├── Workstations
+## 📂 File Server & Permission Model
 
-&nbsp;├── HR
+### Shared Folder
 
-&nbsp;├── Finance
+```
+D:\Shares\Dept
+```
 
-&nbsp;└── IT
+### Share Permission
 
-Security Groups
-
-
-
-GG\_HR
-
-
-
-GG\_Finance
-
-
-
-GG\_IT
-
-
-
-Users are assigned to groups based on department following group-based access control best practices.
-
-
-
-📂 File Server \& Permission Model
-
-
-
-Shared folder:
-
-
-
-D:\\Shares\\Dept
-
-
-
-Subfolders:
-
-
-
-HR
-
-
-
-Finance
-
-
-
-IT
-
-
-
-Share Permission
-
+```
 Domain Users = Change
+```
 
-NTFS Permissions
+### NTFS Permission Matrix
 
-Folder	HR	Finance	IT
+| Folder   | HR     | Finance | IT     |
+|----------|--------|---------|--------|
+| HR       | Modify | Denied  | Denied |
+| Finance  | Denied | Modify  | Denied |
+| IT       | Denied | Denied  | Modify |
 
-HR	Modify	Denied	Denied
+> Effective Permission = Share Permission ∩ NTFS Permission
 
-Finance	Denied	Modify	Denied
+---
 
-IT	Denied	Denied	Modify
+## ⚙ Group Policy Configuration
 
+- Password Policy
+- Account Lockout Policy
+- Workstation baseline restrictions
+- Network drive mapping via GPO
 
+### Validation
 
-This lab demonstrates how effective permissions = Share ∩ NTFS.
-
-
-
-⚙ Group Policy Configuration
-
-
-
-Password Policy (minimum length, complexity)
-
-
-
-Account Lockout Policy
-
-
-
-Workstation baseline restrictions
-
-
-
-Network drive mapping via GPO
-
-
-
-Commands used for validation:
-
-
-
+```bash
 gpupdate /force
-
 gpresult /r
+```
 
-🔎 Troubleshooting Scenarios
+---
 
+## 🔎 Troubleshooting Scenarios
 
+- Domain join failure → DNS misconfiguration
+- GPO not applying → Incorrect OU linkage
+- Access denied → NTFS or Share mismatch
+- DNS resolution failure → Client DNS not pointing to DC
 
-Common issues simulated and resolved:
+---
 
+## 🎯 Key Takeaways
 
+- Importance of DNS in AD
+- Proper OU and group design
+- Share vs NTFS interaction
+- Practical GPO validation
 
-Client unable to join domain → DNS misconfiguration
+---
 
+## 🚀 Future Improvements
 
+- PowerShell automation
+- Separate File Server
+- Access-Based Enumeration (ABE)
+- Enable auditing
 
-GPO not applying → Incorrect OU linkage
+---
 
-
-
-Access denied on shared folder → NTFS or Share mismatch
-
-
-
-Domain resolution failure → DNS not pointing to DC
-
-
-
-🎯 Key Takeaways
-
-
-
-Importance of DNS in Active Directory environments
-
-
-
-Proper OU and group-based access design
-
-
-
-Interaction between Share and NTFS permissions
-
-
-
-Practical GPO deployment and validation
-
-
-
-Basic enterprise-style Windows infrastructure setup
-
-
-
-🚀 Future Improvements
-
-
-
-Implement PowerShell automation for user provisioning
-
-
-
-Separate File Server from Domain Controller
-
-
-
-Configure Access-Based Enumeration (ABE)
-
-
-
-Add auditing \& logging
-
-
-
-📎 Author
-
-
+## 👤 Author
 
 Self-built home lab project for hands-on enterprise Windows infrastructure practice.
-
